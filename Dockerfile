@@ -1,11 +1,12 @@
-FROM openjdk:17.0.1-jdk-slim
+# Utilise l'image officielle OpenJDK
+FROM openjdk:17-jdk-slim
 
+# Définit le répertoire de travail
 WORKDIR /app
 
-COPY target/*.jar /app.jar
+# Copie le JAR construit par Maven
+COPY target/student-management-0.0.1-SNAPSHOT.jar app.jar
 
-EXPOSE 8089
-
-ENTRYPOINT ["java", "-jar", "/app.jar"]
-
+# Commande pour démarrer l'application
+ENTRYPOINT ["java", "-jar", "app.jar"]
 
